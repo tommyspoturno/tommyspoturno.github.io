@@ -18,7 +18,7 @@
 :root{color-scheme:dark;--bg:#1c1c1d;--ink:#efece6;--mute:#a7a39b;--glass:rgba(32,32,34,.55);--edge:rgba(255,255,255,.07);--soft:rgba(255,255,255,.08);--o:#f5a033}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:linear-gradient(rgba(16,12,28,.2),rgba(16,12,28,.2)),url(bg.jpg) top center/100% auto repeat-y,var(--bg);color:var(--ink);font:17px/1.6 "Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:linear-gradient(rgba(24,24,25,.15),rgba(24,24,25,.15)),url(bg.jpg) top center/100% auto repeat-y,var(--bg);color:var(--ink);font:17px/1.6 "Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Sora","Barlow",sans-serif;font-weight:500;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(34px,4.4vw,52px)}
 p{margin:0 0 1em;max-width:66ch}
@@ -41,13 +41,13 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--o);outline-offset:3px
 .nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
 .nav b{font-family:"Sora",sans-serif;font-weight:500;font-size:21px}
 .nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
-.nav .hi{font-weight:400;color:var(--mute);margin-right:4px}
+.nav .hi{font-weight:400;color:var(--o);margin-right:4px}
 .nav a{text-decoration:none;font-weight:500;display:inline-block;padding:6px 0}
 .nav a:hover{color:var(--o)}
 </style>
 <nav class="nav"><div class="wrap">
   <b><span class="hi">Hi! I'm</span> Tomás Spoturno</b>
-  <ul><li><a href="#work">Work</a></li><li><a href="#profile">Profile</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul><li><a href="#work">Work</a></li><li><a href="#motion">Motion</a></li><li><a href="#profile">Profile</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
 </div></nav>
 
 <style>
@@ -263,6 +263,48 @@ img.fit{width:100%;height:100%;object-fit:cover;object-position:top;display:bloc
 </div></section>
 
 <style>
+.motion .wrap>h2{margin-bottom:10px}
+.mgrid{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:flex-start}
+.mv{flex:none;width:calc(var(--ar)*150px);padding:0;border:0;background:none;cursor:zoom-in;color:var(--ink);font:inherit;text-align:left}
+.mv video{width:100%;aspect-ratio:var(--ar);object-fit:cover;display:block;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#111;transition:border-color .2s}
+.mv .cap{display:block;margin-top:6px;font-size:13px;line-height:1.3;color:var(--mute)}
+.mv .cap b{display:block;font-weight:600;color:var(--ink)}
+.mv:hover video{border-color:var(--o)}
+.mv:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+.vlb{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:24px;background:rgba(10,10,11,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.vlb.open{display:grid}
+.vlb video{max-width:min(1100px,100%);max-height:85vh;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6);background:#000}
+.vlb button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(40,40,42,.7);color:var(--ink);font-size:22px;cursor:pointer}
+</style>
+<section class="band motion" id="motion" style="padding-top:0"><div class="wrap">
+  <h2>Motion</h2>
+  <p class="note">Promos, tutorials and splash screens. Tap any video to watch it full size.</p>
+  <div class="mgrid">
+    <button type="button" class="mv" style="--ar:1.7778" data-src="vid/edra-animation.mp4" aria-label="Play EDRA Product tutorial">
+      <video src="vid/edra-animation.mp4" poster="vid/edra-animation.jpg" muted loop playsinline preload="none"></video>
+      <span class="cap"><b>EDRA</b> Product tutorial</span>
+    </button>
+    <button type="button" class="mv" style="--ar:0.5625" data-src="vid/goalfi-animation.mp4" aria-label="Play GoalFi Promo animation">
+      <video src="vid/goalfi-animation.mp4" poster="vid/goalfi-animation.jpg" muted loop playsinline preload="none"></video>
+      <span class="cap"><b>GoalFi</b> Promo animation</span>
+    </button>
+    <button type="button" class="mv" style="--ar:0.5625" data-src="vid/agenda-animation.mp4" aria-label="Play Agenda Promo video">
+      <video src="vid/agenda-animation.mp4" poster="vid/agenda-animation.jpg" muted loop playsinline preload="none"></video>
+      <span class="cap"><b>Agenda</b> Promo video</span>
+    </button>
+    <button type="button" class="mv" style="--ar:1.7778" data-src="vid/etips-watch-animation.mp4" aria-label="Play ETIPS Apple Watch teaser">
+      <video src="vid/etips-watch-animation.mp4" poster="vid/etips-watch-animation.jpg" muted loop playsinline preload="none"></video>
+      <span class="cap"><b>ETIPS</b> Apple Watch teaser</span>
+    </button>
+    <button type="button" class="mv" style="--ar:1.7778" data-src="vid/etips-splash-animation.mp4" aria-label="Play ETIPS Splash animation">
+      <video src="vid/etips-splash-animation.mp4" poster="vid/etips-splash-animation.jpg" muted loop playsinline preload="none"></video>
+      <span class="cap"><b>ETIPS</b> Splash animation</span>
+    </button>
+  </div>
+</div></section>
+<div class="vlb" id="vlb" role="dialog" aria-modal="true" aria-label="Video"><button type="button" aria-label="Close">×</button><video controls playsinline></video></div>
+
+<style>
 .prof .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,36px)}
 .prof .main{padding:clamp(24px,3.5vw,44px)}
 .avatar{border:0;padding:0;cursor:zoom-in}
@@ -472,6 +514,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   const close = () => { lb.classList.remove('show'); setTimeout(() => lb.classList.remove('open'), 300); btn.focus(); };
   btn.addEventListener('click', open);
   lb.addEventListener('click', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
+}
+</script>
+<script>
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vids = [...document.querySelectorAll('.mv video')];
+  if (!still && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .25 });
+    vids.forEach(v => io.observe(v));
+  }
+  const lb = document.getElementById('vlb'), lv = lb.querySelector('video');
+  let last = null;
+  document.querySelectorAll('.mv').forEach(b => b.addEventListener('click', () => {
+    last = b; lv.src = b.dataset.src; lb.classList.add('open'); lv.muted = false; lv.play().catch(() => {}); lb.querySelector('button').focus();
+  }));
+  const close = () => { lv.pause(); lv.removeAttribute('src'); lv.load(); lb.classList.remove('open'); if (last) last.focus(); };
+  lb.addEventListener('click', e => { if (e.target !== lv) close(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
 }
 </script>
